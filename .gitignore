@@ -1,0 +1,13 @@
+node_modules/
+dist/
+*.log
+
+.env
+.env.*
+__pycache__/
+/参考图片/
+/Yellow-Afternoon-PRD/Art-v*.md
+/Yellow-Afternoon-PRD/Scenes.html
+/Yellow-Afternoon-PRD/Town-*.png
+/public/story/golpecitos.mp3
+/public/story/hielo.mp3

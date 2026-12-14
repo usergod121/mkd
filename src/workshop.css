@@ -1,0 +1,450 @@
+.room.goldshop {
+  background: #0e0b08;
+  color: #f4e6c7;
+  font:
+    16px/1.6 Story,
+    Songti SC,
+    serif;
+  text-align: center;
+  --brass: #edc477;
+  --workWidth: min(63vw, 108vh);
+}
+.bench,
+.bench:after {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.bench {
+  background: url(/story/bench.webp) center/100% 100% no-repeat;
+}
+.bench:after {
+  content: "";
+  background:
+    linear-gradient(
+      #070908ab,
+      #0909064a 20%,
+      transparent 41%,
+      transparent 57%,
+      #100d09aa 77%,
+      #090704e8 100%
+    ),
+    radial-gradient(ellipse at 50% 41%, transparent 24%, #0807044a 83%);
+}
+.benchbar,
+.goldhead,
+.anvil,
+.instructions,
+.goldcontrols,
+.goldfoot {
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  margin: 0;
+}
+.benchbar {
+  top: 6%;
+  display: flex;
+  width: 92%;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+  text-shadow: 0 1px 6px black;
+  letter-spacing: 0.08em;
+}
+.benchbar span {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.benchbar em {
+  font: italic 25px var(--serif);
+  color: var(--brass);
+  padding: 0 5px;
+}
+.goldhead {
+  top: 15.2%;
+  width: 100%;
+  text-shadow:
+    0 2px 16px #000,
+    0 1px 3px #000;
+}
+.goldhead div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  color: #edce94;
+  font: italic clamp(16px, 2.6vh, 25px) var(--serif);
+  letter-spacing: 0.07em;
+}
+.goldhead div:before,
+.goldhead div:after {
+  content: "";
+  width: 42px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #d2aa6d);
+}
+.goldhead div:after {
+  transform: rotate(180deg);
+}
+.goldhead h1 {
+  font:
+    normal clamp(26px, 5vh, 58px) / 1.25 var(--serif),
+    Story,
+    serif;
+  letter-spacing: 0.16em;
+  margin: 6px 0 0 0.16em;
+}
+:lang(en) .goldhead h1 {
+  letter-spacing: 0.03em;
+}
+.anvil {
+  top: 47%;
+  width: var(--workWidth);
+}
+.anvil canvas {
+  display: block;
+  touch-action: none;
+  width: 100%;
+  aspect-ratio: 20/9;
+  outline: none;
+}
+.anvil canvas:focus-visible {
+  outline: 1px dotted #e6c58333;
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+.anvil canvas[tabindex="0"] {
+  cursor: crosshair;
+}
+[data-phase="done"] .anvil canvas {
+  cursor: pointer;
+}
+.instructions .inspected {
+  color: #ffdc91;
+  font-size: 1.14em;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+[data-phase="tail"] .anvil canvas {
+  cursor: grab;
+}
+[data-phase="tail"] .anvil canvas:active {
+  cursor: grabbing;
+}
+.instructions {
+  top: 73.5%;
+  width: min(92%, 740px);
+  letter-spacing: 0.075em;
+  text-shadow: 0 2px 7px #000;
+  font-size: clamp(14px, 2.1vh, 19px);
+}
+.instructions p {
+  margin: 0;
+  text-wrap: balance;
+}
+.gauge {
+  width: 136px;
+  height: 1px;
+  background: #ecce8c55;
+  position: relative;
+  margin: 19px auto 0;
+  transform: translateX(-34px);
+}
+.gauge span {
+  display: block;
+  background: #ffdf93;
+  height: 1px;
+  transition: width 0.18s;
+}
+.gauge small {
+  position: absolute;
+  left: 110%;
+  white-space: nowrap;
+  top: 0;
+  transform: translateY(-50%);
+  color: #ead3aa;
+  font-size: 13px;
+}
+.goldcontrols {
+  top: 87%;
+  width: 94%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(18px, 4vw, 72px);
+  letter-spacing: 0.1em;
+  font-size: 15px;
+}
+.goldcontrols button,
+.meltConfirm button {
+  letter-spacing: 0.11em;
+}
+.goldcontrols button:hover,
+.benchbar button:hover {
+  color: #ffe09a;
+}
+.furnace,
+.grains {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.furnace b {
+  color: #eeb469;
+  font-weight: 400;
+}
+.furnace input {
+  width: clamp(106px, 12vw, 188px);
+  height: 44px;
+  appearance: none;
+  margin: 0;
+  cursor: ew-resize;
+  background: linear-gradient(90deg, #7e4326, #d7772f, #ffda85) center/100% 3px
+    no-repeat;
+}
+.furnace input::-webkit-slider-thumb {
+  appearance: none;
+  height: 15px;
+  width: 15px;
+  transform: rotate(45deg);
+  background: #ffdc96;
+  border: 3px solid #513014;
+  outline: 1px solid #ffe3a8;
+}
+.grains {
+  gap: 4px;
+}
+.grains span {
+  margin-right: 10px;
+}
+.grains button {
+  gap: 6px;
+  color: #cbbd9f;
+  border-bottom: 1px solid transparent;
+}
+.grains button[aria-pressed="true"] {
+  color: #ffda85;
+  border-color: #d7a755;
+}
+.grains i {
+  background: radial-gradient(at 35% 35%, #fff6cb, #b57325 60%, #4c2713);
+  border-radius: 50%;
+}
+.goldaction {
+  border: 1px solid #c69b58a6;
+  color: #ffdb95;
+  min-width: 134px;
+  padding: 0 25px;
+  background: linear-gradient(110deg, #bb7d2c18, #fbc36b0a);
+}
+.goldaction:enabled:hover {
+  background: #c687342c;
+  border-color: #efca84;
+}
+.goldfoot {
+  top: 96%;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  width: 100%;
+  color: #c4b59d;
+}
+.carving {
+  color: #ffdfa2;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid #f8d0818c;
+  text-align: center;
+  width: min(44vw, 340px);
+  height: 44px;
+  font: inherit;
+}
+.carving::placeholder {
+  color: #bfaf96;
+}
+.meltConfirm {
+  background: #16120eee;
+  border: 1px solid #987346;
+  color: #f7e1b5;
+  width: min(90%, 440px);
+  padding: 32px 18px;
+  font-size: 15px;
+  text-align: center;
+}
+.meltConfirm::backdrop {
+  background: #060502ba;
+}
+.room .meltConfirm h2 {
+  font:
+    24px/1.5 Story,
+    serif;
+  letter-spacing: 0.1em;
+  margin: 0;
+}
+.meltConfirm p {
+  color: #cfbea0;
+  margin: 16px auto 26px;
+}
+.meltConfirm button {
+  margin: 0 9px;
+}
+@media (max-aspect-ratio: 6/5) {
+  .room.goldshop {
+    --workWidth: min(98vw, 98vh);
+  }
+  .bench {
+    background-size: 145% 85%;
+    mask-image: linear-gradient(transparent, #000 15%, #000 86%, transparent);
+  }
+  .anvil {
+    top: 44%;
+  }
+  .goldhead {
+    top: 17%;
+  }
+  .instructions {
+    top: 66%;
+  }
+  .goldcontrols {
+    top: 83%;
+    gap: 16px;
+  }
+  .goldcontrols .goldaction {
+    min-width: 106px;
+    padding: 0 16px;
+  }
+  [data-phase="forge"] .goldcontrols {
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-items: center;
+    row-gap: 8px;
+  }
+  .grains,
+  .furnace {
+    gap: 6px;
+    font-size: 14px;
+  }
+  .grains span {
+    margin-right: 3px;
+  }
+  .furnace input {
+    width: 105px;
+  }
+  [data-phase="forge"] .goldaction {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 530px) and (orientation: portrait) {
+  .benchbar {
+    font-size: 12px;
+    letter-spacing: 0;
+  }
+  .benchbar em {
+    font-size: 21px;
+    padding: 0 2px;
+  }
+  .bench {
+    background-size: 142% 72%;
+    background-position: center 28%;
+    mask-image: linear-gradient(
+      transparent,
+      #000 16%,
+      #000 69%,
+      transparent 81%
+    );
+  }
+  .goldhead {
+    top: 18.8%;
+  }
+  .goldhead h1 {
+    font-size: 32px;
+  }
+  .anvil {
+    top: 42%;
+  }
+  .instructions {
+    top: 60%;
+    font-size: 14px;
+    letter-spacing: 0.025em;
+  }
+  .goldcontrols {
+    top: 81%;
+    font-size: 14px;
+  }
+  [data-phase="forge"] .goldcontrols {
+    display: flex;
+    flex-flow: column;
+    gap: 0;
+  }
+  .furnace input {
+    width: 153px;
+  }
+  .grains {
+    gap: 10px;
+  }
+  .grains button {
+    min-width: 48px;
+    letter-spacing: 0;
+  }
+  [data-phase="forge"] .goldaction {
+    margin-top: 6px;
+    min-width: 168px;
+  }
+  .goldfoot {
+    font-size: 11px;
+    letter-spacing: 0.05em;
+  }
+  .meltConfirm button {
+    font-size: 13px;
+    padding: 0 9px;
+    min-width: 90px;
+  }
+}
+@media (max-height: 580px) and (orientation: landscape) {
+  .goldhead {
+    top: 16%;
+  }
+  .goldhead div,
+  .goldfoot {
+    display: none;
+  }
+  .anvil {
+    top: 44%;
+  }
+  .instructions {
+    top: 72%;
+    font-size: 13px;
+  }
+  .gauge {
+    margin-top: 9px;
+  }
+  .goldcontrols {
+    top: 90%;
+    gap: 18px;
+    font-size: 13px;
+  }
+  .goldaction {
+    min-width: 86px;
+    padding: 0 14px;
+  }
+  .furnace,
+  .grains {
+    gap: 3px;
+  }
+  .furnace input {
+    width: 80px;
+  }
+  .benchbar {
+    top: 8%;
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .room.goldshop,
+  .goldshop * {
+    animation: none;
+    transition: none;
+  }
+}
